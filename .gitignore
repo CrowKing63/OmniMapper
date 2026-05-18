@@ -1,0 +1,21 @@
+# Build outputs
+bin/
+obj/
+build/
+dist/
+out/
+
+# .NET
+.vs/
+*.user
+*.suo
+
+# ESP-IDF
+firmware/esp32/build/
+firmware/esp32/sdkconfig
+firmware/esp32/sdkconfig.old
+
+# Logs and local data
+*.log
+captures/
+
