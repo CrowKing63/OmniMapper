@@ -14,6 +14,19 @@ ESP32와 PC 앱 사이의 입력 데이터를 단순하고 빠르게 전달하�
 
 ## 3. 프레임 구조
 
+모든 다중 바이트 필드는 **little-endian**으로 직렬화한다.
+
+### 3.0 상수
+
+| 이름 | 값 | 설명 |
+| --- | --- | --- |
+| `magic` | `0x4F4D` | ASCII `OM` |
+| `version` | `1` | v1 프로토콜 |
+| `message_type=input` | `1` | 입력 프레임 |
+| `message_type=status` | `2` | 상태/생존 확인 프레임 |
+| `input_kind=relative_delta` | `1` | 상대 이동량 |
+| `input_kind=absolute_axis` | `2` | 절대 축 |
+
 v1 입력 프레임은 아래 필드를 포함한다.
 
 | 필드 | 타입 | 설명 |
@@ -36,6 +49,25 @@ v1 입력 프레임은 아래 필드를 포함한다.
 ### 3.1 권장 총 길이
 
 - 32바이트 고정 길이
+
+### 3.2 바이트 오프셋
+
+| Offset | Size | 필드 | 타입 |
+| ---: | ---: | --- | --- |
+| 0 | 2 | `magic` | `u16` |
+| 2 | 1 | `version` | `u8` |
+| 3 | 1 | `message_type` | `u8` |
+| 4 | 4 | `device_id` | `u32` |
+| 8 | 4 | `sequence` | `u32` |
+| 12 | 4 | `timestamp_ms` | `u32` |
+| 16 | 1 | `input_kind` | `u8` |
+| 17 | 1 | `flags` | `u8` |
+| 18 | 2 | `reserved` | `u16` |
+| 20 | 2 | `axis_x` | `i16` |
+| 22 | 2 | `axis_y` | `i16` |
+| 24 | 2 | `axis_z` | `i16` |
+| 26 | 2 | `axis_rz` | `i16` |
+| 28 | 4 | `buttons` | `u32` |
 
 ## 4. 입력 타입
 
@@ -98,3 +130,35 @@ v1 입력 프레임은 아래 필드를 포함한다.
 - `absolute_axis` 파싱
 - 상태 프레임 처리
 
+## 10. 테스트 벡터
+
+### 10.1 상대 입력 프레임
+
+- `device_id`: `1`
+- `sequence`: `42`
+- `timestamp_ms`: `1000`
+- `input_kind`: `relative_delta`
+- `axis_x`: `12`
+- `axis_y`: `-3`
+- `buttons`: `0x00000005`
+
+```text
+4D 4F 01 01 01 00 00 00 2A 00 00 00 E8 03 00 00
+01 00 00 00 0C 00 FD FF 00 00 00 00 05 00 00 00
+```
+
+### 10.2 절대 상태 프레임
+
+- `device_id`: `1`
+- `sequence`: `43`
+- `timestamp_ms`: `1020`
+- `message_type`: `status`
+- `input_kind`: `absolute_axis`
+- `axis_x`: `0`
+- `axis_y`: `0`
+- `buttons`: `0`
+
+```text
+4D 4F 01 02 01 00 00 00 2B 00 00 00 FC 03 00 00
+02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+```

@@ -25,6 +25,7 @@ OmniMapper는 휠체어 마우스 입력을 ESP32에서 수신해 로컬 Wi-Fi�
 - [UDP 프로토콜 사양서](docs/protocol-spec.md)
 - [PC 앱 사양서](docs/pc-app-spec.md)
 - [검증 및 테스트 계획](docs/validation-plan.md)
+- [ESP-IDF 환경 준비 가이드](docs/esp-idf-setup-guide.md)
 - [개발 로드맵](docs/development-roadmap.md)
 - [저장소 구조](docs/repo-layout.md)
 - [HID 캡처 탐색 펌웨어 초안](docs/hid-capture-draft.md)

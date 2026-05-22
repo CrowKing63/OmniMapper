@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OmniMapper.App/OmniMapper.App.csproj" />
+    <Project Path="src/OmniMapper.Core/OmniMapper.Core.csproj" />
+    <Project Path="src/OmniMapper.Drivers/OmniMapper.Drivers.csproj" />
+    <Project Path="src/OmniMapper.Protocol/OmniMapper.Protocol.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OmniMapper.Core.Tests/OmniMapper.Core.Tests.csproj" />
+    <Project Path="tests/OmniMapper.Protocol.Tests/OmniMapper.Protocol.Tests.csproj" />
+  </Folder>
+</Solution>
