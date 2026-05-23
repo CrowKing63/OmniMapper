@@ -1,5 +1,6 @@
 {
   "startupProfilePolicy": "mouse",
+  "preferredGamepad": "xbox360",
   "lastProfileId": "mouse-default",
   "knownDevices": [
     {
@@ -49,22 +50,6 @@
         "1": "circle"
       },
       "switchChord": [1, 3]
-    },
-    {
-      "id": "keyboard-default",
-      "name": "Keyboard",
-      "output": "keyboard",
-      "axisMapping": {
-        "xNegative": "left",
-        "xPositive": "right",
-        "yNegative": "up",
-        "yPositive": "down"
-      },
-      "buttonMapping": {
-        "0": "enter",
-        "1": "escape"
-      },
-      "switchChord": [0, 1]
     }
   ]
 }

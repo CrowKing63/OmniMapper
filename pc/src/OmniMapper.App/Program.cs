@@ -13,7 +13,7 @@ string settingsPath = args.FirstOrDefault(arg => arg.StartsWith("--settings=", S
 var settingsStore = new JsonSettingsStore(settingsPath);
 AppSettings settings = await settingsStore.LoadOrCreateAsync();
 
-using OutputBackendRegistry backends = OutputBackendRegistry.CreateDefaultStubRegistry();
+using OutputBackendRegistry backends = OutputBackendRegistry.CreateDefaultStubRegistry(settings.PreferredGamepad);
 backends.InitializeAll();
 
 var inputStore = new InputStateStore(

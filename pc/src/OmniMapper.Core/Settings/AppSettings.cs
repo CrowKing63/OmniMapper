@@ -8,11 +8,18 @@ public enum StartupProfilePolicy
     LastProfile
 }
 
+public enum PreferredGamepad
+{
+    Xbox360,
+    DualShock4
+}
+
 public sealed record KnownDevice(uint DeviceId, string Name);
 
 public sealed class AppSettings
 {
     public StartupProfilePolicy StartupProfilePolicy { get; set; } = StartupProfilePolicy.Mouse;
+    public PreferredGamepad PreferredGamepad { get; set; } = PreferredGamepad.Xbox360;
     public string LastProfileId { get; set; } = "mouse-default";
     public int UdpPort { get; set; } = 51732;
     public int StaleAfterMilliseconds { get; set; } = 500;
@@ -38,4 +45,3 @@ public static class DefaultProfiles
         [],
         new Dictionary<string, string>());
 }
-

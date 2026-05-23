@@ -11,7 +11,7 @@ var tests = new List<(string Name, Action Test)>
     ("rejects duplicate and older sequences", RejectsDuplicateAndOlderSequences),
     ("calculates stale and disconnected states", CalculatesConnectionStates),
     ("maps axes and buttons", MapsAxesAndButtons),
-    ("initializes all stub backends", InitializesAllStubBackends),
+    ("initializes selected stub backends", InitializesSelectedStubBackends),
     ("round trips settings json", () => RoundTripsSettingsJson().GetAwaiter().GetResult())
 };
 
@@ -78,13 +78,24 @@ static void MapsAxesAndButtons()
     Assert(output.Buttons.SetEquals(["mouse.left", "mouse.middle"]), "buttons");
 }
 
-static void InitializesAllStubBackends()
+static void InitializesSelectedStubBackends()
 {
     using OutputBackendRegistry registry = OutputBackendRegistry.CreateDefaultStubRegistry();
     registry.InitializeAll();
 
-    Assert(registry.Backends.Count == 4, "backend count");
+    Assert(registry.Backends.Count == 2, "backend count");
     Assert(registry.Backends.All(backend => backend.State == OutputBackendState.Initialized), "states");
+    Assert(registry.Backends.Any(backend => backend.OutputType == OutputType.Mouse), "mouse backend");
+    Assert(registry.Backends.Any(backend => backend.OutputType == OutputType.Xbox360), "default xbox backend");
+    Assert(registry.Backends.All(backend => backend.OutputType != OutputType.Keyboard), "keyboard backend removed");
+    Assert(registry.Backends.All(backend => backend.OutputType != OutputType.DualShock4), "non-selected gamepad removed");
+
+    using OutputBackendRegistry ds4Registry = OutputBackendRegistry.CreateDefaultStubRegistry(PreferredGamepad.DualShock4);
+    ds4Registry.InitializeAll();
+
+    Assert(ds4Registry.Backends.Count == 2, "ds4 backend count");
+    Assert(ds4Registry.Backends.Any(backend => backend.OutputType == OutputType.DualShock4), "selected ds4 backend");
+    Assert(ds4Registry.Backends.All(backend => backend.OutputType != OutputType.Xbox360), "non-selected xbox backend removed");
 }
 
 static async Task RoundTripsSettingsJson()
@@ -98,6 +109,7 @@ static async Task RoundTripsSettingsJson()
         await store.SaveAsync(created);
 
         AppSettings loaded = await store.LoadOrCreateAsync();
+        Assert(loaded.PreferredGamepad == PreferredGamepad.Xbox360, "default gamepad");
         Assert(loaded.LastProfileId == "changed", "last profile");
         Assert(loaded.KnownDevices.Count > 0, "known devices");
         Assert(loaded.Profiles.Count > 0, "profiles");
@@ -141,4 +153,3 @@ static void Assert(bool condition, string message)
         throw new InvalidOperationException(message);
     }
 }
-

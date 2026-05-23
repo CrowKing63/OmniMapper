@@ -4,7 +4,7 @@ Windows용 OmniMapper 앱 초기 구현이다. 현재는 실기기와 드라이�
 
 ## 프로젝트
 
-- `src/OmniMapper.App`: 콘솔 부트스트랩. 설정을 로드하고 모든 Stub 출력 백엔드를 초기화한다.
+- `src/OmniMapper.App`: 콘솔 부트스트랩. 설정을 로드하고 마우스와 선택 게임패드 Stub 출력 백엔드만 초기화한다.
 - `src/OmniMapper.Protocol`: 32바이트 UDP 프레임 모델, 파서, UDP 수신 루프.
 - `src/OmniMapper.Core`: 입력 상태 저장소, 연결 상태 계산, 프로필 모델, 단순 매핑 엔진, JSON 설정 저장소.
 - `src/OmniMapper.Drivers`: 실제 ViGEmBus/Interception 의존성이 없는 Null/Stub 출력 백엔드.
@@ -36,6 +36,7 @@ dotnet run --project .\tests\OmniMapper.Core.Tests\OmniMapper.Core.Tests.csproj 
 - 트레이 상주 앱과 설정/모니터링 UI 구현.
 - 실제 UDP 수신 루프를 앱 생명주기에 연결하고 종료/재시작 정책 추가.
 - ViGEmBus, Interception 실제 백엔드와 드라이버 설치 감지 구현.
+- 실제 백엔드에서도 상시 활성 장치는 마우스와 선택 게임패드 1개, 총 2개로 유지.
 - 프로필 전환 입력 조합 처리와 UI 수동 전환 구현.
 - 실기기 도착 후 UDP 프레임 endian/필드값, sequence 증가, device ID, stale/disconnected 타임아웃 수동 검증.
-- 가상 장치가 앱 시작 직후 생성되고 프로필 전환 중 재생성되지 않는지 수동 검증.
+- 마우스와 선택 게임패드 1개만 앱 시작 직후 생성되고 프로필 전환 중 재생성되지 않는지 수동 검증.

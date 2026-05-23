@@ -1,5 +1,6 @@
 using OmniMapper.Core.Mapping;
 using OmniMapper.Core.Profiles;
+using OmniMapper.Core.Settings;
 
 namespace OmniMapper.Drivers;
 
@@ -77,14 +78,19 @@ public sealed class OutputBackendRegistry : IDisposable
         return _backends.First(backend => backend.OutputType == outputType);
     }
 
-    public static OutputBackendRegistry CreateDefaultStubRegistry()
+    public static OutputBackendRegistry CreateDefaultStubRegistry(PreferredGamepad preferredGamepad = PreferredGamepad.Xbox360)
     {
+        IOutputBackend gamepadBackend = preferredGamepad switch
+        {
+            PreferredGamepad.Xbox360 => new NullOutputBackend(OutputType.Xbox360, "ViGEm Xbox 360 Stub"),
+            PreferredGamepad.DualShock4 => new NullOutputBackend(OutputType.DualShock4, "ViGEm DualShock 4 Stub"),
+            _ => throw new ArgumentOutOfRangeException(nameof(preferredGamepad), preferredGamepad, "Unsupported gamepad type.")
+        };
+
         return new OutputBackendRegistry(new IOutputBackend[]
         {
-            new NullOutputBackend(OutputType.Keyboard, "Interception Keyboard Stub"),
             new NullOutputBackend(OutputType.Mouse, "Interception Mouse Stub"),
-            new NullOutputBackend(OutputType.Xbox360, "ViGEm Xbox 360 Stub"),
-            new NullOutputBackend(OutputType.DualShock4, "ViGEm DualShock 4 Stub")
+            gamepadBackend
         });
     }
 
@@ -96,4 +102,3 @@ public sealed class OutputBackendRegistry : IDisposable
         }
     }
 }
-
